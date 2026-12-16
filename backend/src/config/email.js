@@ -4,7 +4,15 @@ import logger from "../utils/logger.js";
 // RESEND_API_KEY / EMAIL_FROM must never be hard-coded or exposed to the
 // frontend -- they only ever live here, read from process.env.
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const EMAIL_FROM = process.env.EMAIL_FROM;
+// const EMAIL_FROM = process.env.EMAIL_FROM;
+
+const RAW_EMAIL_FROM = process.env.EMAIL_FROM;
+
+// Add a display name if EMAIL_FROM is a bare address, so inboxes show "TIMELY".
+const EMAIL_FROM =
+  RAW_EMAIL_FROM && !RAW_EMAIL_FROM.includes("<")
+    ? `TIMELY <${RAW_EMAIL_FROM}>`
+    : RAW_EMAIL_FROM;
 
 // APP_URL is the base URL used to build links back into TIMELY from
 // emails. Falls back to CLIENT_URL (already used for CORS) so existing
